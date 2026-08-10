@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img" aria-label="Logo UKV">
+  <defs>
+    <linearGradient id="ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4f73d8" />
+      <stop offset="100%" stop-color="#1f4bb5" />
+    </linearGradient>
+    <linearGradient id="shield" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#dbeafe" />
+      <stop offset="100%" stop-color="#ffffff" />
+    </linearGradient>
+  </defs>
+  <circle cx="150" cy="150" r="144" fill="#ffffff" stroke="url(#ring)" stroke-width="12" />
+  <circle cx="150" cy="150" r="120" fill="#b7d4f5" />
+  <circle cx="150" cy="150" r="100" fill="#ffffff" />
+
+  <path d="M95 110 L205 110 L185 205 L115 205 Z" fill="url(#shield)" stroke="#1f4bb5" stroke-width="6" />
+  <path d="M95 110 L205 110" stroke="#e11d48" stroke-width="18" stroke-linecap="round" />
+  <path d="M130 130 C120 130 110 140 110 155 C110 175 130 190 150 190 C170 190 190 175 190 155 C190 140 180 130 170 130" fill="#ffffff" stroke="#1f4bb5" stroke-width="5" />
+  <path d="M112 155 C117 145 135 139 150 145 C165 139 183 145 188 155" fill="#ffffff" stroke="#1f4bb5" stroke-width="4" />
+  <path d="M110 155 L90 135" stroke="#0f172a" stroke-width="6" />
+  <path d="M190 155 L210 135" stroke="#0f172a" stroke-width="6" />
+  <path d="M150 85 L156 110 L180 110 L160 125 L166 150 L150 135 L134 150 L140 125 L120 110 L144 110 Z" fill="#fde047" stroke="#d97706" stroke-width="4" />
+  <path d="M105 90 C95 120 115 140 150 140 C185 140 205 120 195 90" fill="none" stroke="#0f172a" stroke-width="6" />
+
+  <text x="150" y="50" text-anchor="middle" font-family="Inter, sans-serif" font-size="20" font-weight="700" fill="#0f172a">UNIVERSITÉ D'ÉTAT</text>
+  <text x="150" y="275" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" font-weight="700" fill="#0f172a">PRESIDENT JOSEPH KASA-VUBU</text>
+  <text x="150" y="70" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#0f172a">SCIENTIA SPLENDET ET CONSCIENTIA</text>
+</svg>
