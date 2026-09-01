@@ -54,6 +54,9 @@ $total_all = $db->query('SELECT COALESCE(SUM(montant_verse), 0) FROM transaction
             </div>
         </div>
     </header>
+    <div class="page-actions">
+        <button type="button" class="btn secondary print-report" onclick="window.print()">Imprimer la fiche</button>
+    </div>
     <div class="topbar">
         <div class="left">
             <button class="sidebar-toggle" title="Toggle sidebar">☰</button>
@@ -71,6 +74,82 @@ $total_all = $db->query('SELECT COALESCE(SUM(montant_verse), 0) FROM transaction
     <div class="app-shell">
         <?php build_nav(); ?>
         <div class="app-content">
+            <div class="report-sheet card">
+                <div class="report-sheet-header">
+                    <div class="report-sheet-brand">
+                        <div class="report-sheet-logo">INPP</div>
+                        <div>
+                            <p class="report-sheet-org">Institut National de Préparation Professionnelle</p>
+                            <p class="report-sheet-sub">Fiche de sortie financière</p>
+                        </div>
+                    </div>
+                    <div class="report-sheet-meta">
+                        <div>
+                            <span>Date d'émission</span>
+                            <strong><?php echo date('d/m/Y'); ?></strong>
+                        </div>
+                        <div>
+                            <span>Période couverte</span>
+                            <strong><?php echo $monthly ? h($monthly[0]['month']) . ' — ' . h(end($monthly)['month']) : 'Aucune donnée'; ?></strong>
+                        </div>
+                        <div>
+                            <span>Total recettes</span>
+                            <strong><?php echo format_price($total_all ?: 0); ?></strong>
+                        </div>
+                    </div>
+                </div>
+                <div class="report-summary-grid">
+                    <div class="summary-card">
+                        <span>Recettes totales</span>
+                        <strong><?php echo format_price($total_all ?: 0); ?></strong>
+                    </div>
+                    <div class="summary-card">
+                        <span>Mois actifs</span>
+                        <strong><?php echo count($monthly); ?></strong>
+                    </div>
+                    <div class="summary-card">
+                        <span>Départements</span>
+                        <strong><?php echo count($by_department); ?></strong>
+                    </div>
+                    <div class="summary-card">
+                        <span>Filières</span>
+                        <strong><?php echo count($by_program); ?></strong>
+                    </div>
+                </div>
+                <div class="report-table-grid">
+                    <div class="report-table-card">
+                        <h3>Recettes par département</h3>
+                        <div class="table-responsive">
+                            <table class="report-table">
+                                <thead>
+                                    <tr><th>Département</th><th>Montant</th></tr>
+                                </thead>
+                                <tbody>
+                                    <?php foreach ($by_department as $row): ?>
+                                        <tr><td><?php echo h($row['departement_technique']); ?></td><td><?php echo h(format_price($row['total'])); ?></td></tr>
+                                    <?php endforeach; ?>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="report-table-card">
+                        <h3>Recettes par filière</h3>
+                        <div class="table-responsive">
+                            <table class="report-table">
+                                <thead>
+                                    <tr><th>Filière</th><th>Montant</th></tr>
+                                </thead>
+                                <tbody>
+                                    <?php foreach ($by_program as $row): ?>
+                                        <tr><td><?php echo h($row['filiere_formation']); ?></td><td><?php echo h(format_price($row['total'])); ?></td></tr>
+                                    <?php endforeach; ?>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <div class="card">
                 <h2>Total des recettes</h2>
                 <p class="value"><?php echo format_price($total_all ?: 0); ?></p>

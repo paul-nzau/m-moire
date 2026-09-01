@@ -1,10 +1,28 @@
 <?php
 session_start();
 
+$envHost = getenv('DB_HOST');
+$envName = getenv('DB_NAME');
+$envUser = getenv('DB_USER');
+$envPass = getenv('DB_PASS');
+
 const DB_HOST = '127.0.0.1';
 const DB_NAME = 'inpp_finance';
 const DB_USER = 'root';
 const DB_PASS = '';
+
+if ($envHost !== false && $envHost !== '') {
+    define('DB_HOST', $envHost);
+}
+if ($envName !== false && $envName !== '') {
+    define('DB_NAME', $envName);
+}
+if ($envUser !== false && $envUser !== '') {
+    define('DB_USER', $envUser);
+}
+if ($envPass !== false) {
+    define('DB_PASS', $envPass);
+}
 
 function get_db() {
     static $db = null;
